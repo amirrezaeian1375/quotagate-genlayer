@@ -1,0 +1,111 @@
+{
+  "evidence_type": "live_genlayer_studio_deployment",
+  "network": {
+    "name": "GenLayer Studio (Studionet)",
+    "chain_id": 61999,
+    "rpc_url": "https://studio.genlayer.com/api",
+    "explorer_base_url": "https://explorer-studio.genlayer.com"
+  },
+  "contract": {
+    "name": "QuotaGate",
+    "source_path": "contracts/quotagate.py",
+    "source_sha256_lf": "775192537fc4fa41419237f5a2f86f35896640f36aa380469552fb1a010ea637",
+    "genvm_header": "v0.4.0",
+    "depends": "py-genlayer:kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0",
+    "address": "0x827B4560ca078e36F68fF412fce098Fae35fBAf6",
+    "deployer": "0x1C95Ba0bC5EccCe362eaEb8aD5aD5F60B9604d4f"
+  },
+  "transactions": [
+    {
+      "step": "deploy",
+      "action": "Deploy QuotaGate contract",
+      "tx_hash": "0x449b44bcea6f60775da6f5e5a44cd6d62146d28ba373fe57e4a7563d0735d3ef",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x449b44bcea6f60775da6f5e5a44cd6d62146d28ba373fe57e4a7563d0735d3ef",
+      "status": "FINALIZED",
+      "consensus_result": "MAJORITY_AGREE"
+    },
+    {
+      "step": "register_service",
+      "action": "register_service('github-rest', 'GitHub REST API', 'https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api')",
+      "tx_hash": "0x658d8542b35b3a4d8ac80699d68807741842c008e450067c8c24be03ab33c04c",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x658d8542b35b3a4d8ac80699d68807741842c008e450067c8c24be03ab33c04c",
+      "status": "FINALIZED",
+      "consensus_result": "MAJORITY_AGREE"
+    },
+    {
+      "step": "check_quota_receipt_0",
+      "action": "check_quota('github-rest', 'Primary REST API', 'UNAUTHENTICATED', 40, 'HOUR', 10)",
+      "tx_hash": "0x19b21db0a846e8fb7cec21c75845817f0c1767e47ca554114f159dd9032da58e",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x19b21db0a846e8fb7cec21c75845817f0c1767e47ca554114f159dd9032da58e",
+      "status": "FINALIZED",
+      "consensus_result": "MAJORITY_AGREE"
+    },
+    {
+      "step": "check_quota_receipt_1",
+      "action": "check_quota('github-rest', 'Primary REST API', 'AUTHENTICATED', 4800, 'HOUR', 10)",
+      "tx_hash": "0x2daea6f4c62168f295850799cf4488ae7f880bf8448887c85bda9a7bffbcfebd",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x2daea6f4c62168f295850799cf4488ae7f880bf8448887c85bda9a7bffbcfebd",
+      "status": "FINALIZED",
+      "consensus_result": "MAJORITY_AGREE"
+    }
+  ],
+  "verified_onchain_reads": {
+    "get_service_github_rest": {
+      "docs_url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "provider": "GitHub REST API",
+      "registrant": "0x1C95Ba0bC5EccCe362eaEb8aD5aD5F60B9604d4f",
+      "service_id": "github-rest"
+    },
+    "get_receipt_count": 2,
+    "receipt_0": {
+      "fits_quota": true,
+      "data": {
+        "auth_tier": "UNAUTHENTICATED",
+        "caller": "0x1C95Ba0bC5EccCe362eaEb8aD5aD5F60B9604d4f",
+        "deficit": 0,
+        "docs_url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+        "headroom": 14,
+        "id": 0,
+        "planned_requests": 40,
+        "provider": "GitHub REST API",
+        "published_limit": {
+          "applicable": true,
+          "max_requests": 60,
+          "window": "HOUR"
+        },
+        "requested_window": "HOUR",
+        "reserve_pct": 10,
+        "scope": "Primary REST API",
+        "service_id": "github-rest",
+        "supporting_quote": "The primary rate limit for unauthenticated requests is 60 requests per hour.",
+        "usable_requests": 54,
+        "verdict": "FITS"
+      }
+    },
+    "receipt_1": {
+      "fits_quota": false,
+      "data": {
+        "auth_tier": "AUTHENTICATED",
+        "caller": "0x1C95Ba0bC5EccCe362eaEb8aD5aD5F60B9604d4f",
+        "deficit": 300,
+        "docs_url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+        "headroom": 0,
+        "id": 1,
+        "planned_requests": 4800,
+        "provider": "GitHub REST API",
+        "published_limit": {
+          "applicable": true,
+          "max_requests": 5000,
+          "window": "HOUR"
+        },
+        "requested_window": "HOUR",
+        "reserve_pct": 10,
+        "scope": "Primary REST API",
+        "service_id": "github-rest",
+        "supporting_quote": "All of these requests count towards your personal rate limit of 5,000 requests per hour.",
+        "usable_requests": 4500,
+        "verdict": "EXCEEDS"
+      }
+    }
+  }
+}
